@@ -8,7 +8,12 @@ TEXT = "When the Wi-Fi dies, I tell the children the router has gone to live on 
 
 
 def output_dir() -> Path:
-    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if "MAKEFUN_OUTPUT_DIR" in os.environ:
+        raw = os.environ["MAKEFUN_OUTPUT_DIR"]
+    elif "OUTPUT_DIR" in os.environ:
+        raw = os.environ["OUTPUT_DIR"]
+    else:
+        raw = "/output"
     return Path(raw)
 
 
